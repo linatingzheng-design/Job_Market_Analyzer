@@ -3,13 +3,16 @@ An NLP-powered assistant for matching candidates' CVs with relevant IT job oppor
 
 ## Corpus  
 - Source: https://huggingface.co/datasets/djinni89/it-job-dataset-2023-2025?
-- Size:  
+- Size: 27,665 documents
 - Why I chose it:
- It is a corpus of real IT job ads that fits the 500-50,000 document range
-  and is openly licensed. Each ad has a title, a full free-text description,
-  a company and a category (`source_job_category`, 25 values), which gives
-  ready-made labels for sector classification. The long descriptions are
-  well suited to skill extraction and to embedding-based search, so a pasted
-  CV can be matched to the most relevant ads. A TF-IDF baseline can be built
-  directly on `job_description`.
+ 
+ This openly licensed dataset of real-world IT job postings fits comfortably within the target 500–50,000 document range and is provided in a structured CSV format for straightforward preprocessing. Each record includes a job title, company name, full free-text description (job_description), and a predefined category (source_job_category across 25 classes), offering ready-made ground-truth labels for multi-class sector classification. Furthermore, the detailed descriptions are ideal for skill extraction, building a TF-IDF lexical baseline, and generating dense embeddings to match candidate CVs with relevant job postings.
+
+  ## Setup
+
+  ## week1 progress
+
+  ## Week 1 Progress
+
+In Week 1, I set up the project environment with Polars, scikit-learn, and a local Ollama instance running `qwen2.5:1.5b`, and built the initial corpus loader (`load_corpus.py`) and TF-IDF retrieval baseline (`baseline_search.py`). I chose the `djinni89/it-job-dataset-2023-2025` dataset (27,665 real IT job postings averaging 451 tokens each) for its open license, manageable size, and detailed `job_description` text paired with 25 sector labels (`source_job_category`) ideal for CV matching. One specific issue encountered was that raw descriptions contained noisy HTML markup and Hugging Face triggered unauthenticated request warnings (`You are sending unauthenticated requests to the HF Hub`) during repeated script runs, which I resolved by adding regex HTML stripping in Polars and caching the local environment setup. Finally, I tested with sample CVs confirmed that TF-IDF captures exact framework matches well but struggles with generic soft-skill phrasing.
 
