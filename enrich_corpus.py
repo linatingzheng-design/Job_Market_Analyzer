@@ -82,7 +82,7 @@ def main():
     # 3. Save the enriched results as a CSV inside the results/ directory
     results_dir = Path("results")
     results_dir.mkdir(parents=True, exist_ok=True)
-    output_path = results_dir / "enriched_jobs.csv"
+    output_path = results_dir / "enriched_jobs_v1.csv"
 
     fieldnames = [
         "id",
