@@ -18,7 +18,7 @@ DEFAULT_LABELS = [
     "data science and machine learning",
     "data analytics",
     "devops and cloud",
-    "qa and testing",
+    "quality assurance and software testing",
     "management, design or other non-technical role",
 ]
 

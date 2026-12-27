@@ -10,6 +10,7 @@
 ## LLM questions   
 
 Q: Which bundlers does the Grandz company expect candidates to have experience configuring for its Full Stack Shopify Developer position, and which back-end technologies are accepted?"
+
 A: The Grandz company is expecting candidates for their Full Stack Shopify Developer position to have experience with various front-end 
 frameworks and tools. While the specific candidate requirements aren't detailed in the given text, common expectations include knowledge of 
 popular frontend JavaScript frameworks such as React, Angular, or Vue.js, along with familiarity with CSS preprocessors like Sass or Less.

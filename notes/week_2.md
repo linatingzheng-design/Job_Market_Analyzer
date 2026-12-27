@@ -38,9 +38,11 @@ There are always two more IDs than tokens. This is because the tokenizer automat
 
 ## 2. Enrich corpus results:
 
-The zero-shot model (valhalla/distilbart-mnli-12-1) correctly identified clear roles such as Automation QA Engineer (0.4806), Senior DevOps Engineer, Data Engineer, and Data Analyst, but still struggled with low-confidence mistakes on noisy long descriptions (e.g., misclassifying Data Engineer I as frontend development at 0.1272 and Data Analyst (f/m/d) as devops and cloud at 0.1317).
+**What the model got right.** The model works well when the job title is clear. For example, "Senior DevOps Engineer" got `devops and cloud` (0.41), and "Automation QA Engineer" got the QA label (about 0.5). Most "Data Analyst" and "Machine Learning Engineer" jobs also got the right label.
 
-In a controlled experiment where I only changed "qa and testing" to "quality assurance and software testing", 5 out of 50 jobs changed their top label—and all 5 were the roles previously labeled as qa and testing. Expanding the abbreviation removed all 4 false positives (moving AUV Embedded Software Engineer to backend development at 0.2791 and Algorithmic Trading Engineers to data science and machine learning at 0.1450), leaving only the true Automation QA Engineer in that category (with a slight score dip from 0.5092 to 0.4806), while raising the overall mean confidence score from 0.1969 to 0.2058.
+**Mistakes.** The model is not sure about most jobs: 18 of 50 top scores are below 0.15, and random guessing with 9 labels would give 0.11. Many data jobs were put in `frontend development`, such as "Data Engineer" and "Data Analyst" (scores around 0.13). Other errors: "Principal Data Scientist" became `mobile development`, and "Senior .NET Developer" became `devops and cloud`.
+
+**Changing one label.** I changed `qa and testing` to `quality assurance and software testing`. Before, 5 jobs got the QA label, but only 1 was really QA. After, only 1 job got the new label, and the real QA job stayed correct. The other 4 jobs moved to other labels, and 45 jobs did not change. This shows that label wording matters, and a short label like `qa and testing` may catch unclear jobs.
 
 ## 3. Model card
 

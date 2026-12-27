@@ -1,12 +1,11 @@
 from transformers import pipeline
+from load_corpus import documents
 clf = pipeline("sentiment-analysis",
 model="distilbert-base-uncased-finetuned-sst-2-english")
-
-from load_corpus import documents
 examples = [
 "This module is surprisingly useful.",
-documents[0].split("\n")[1] + ".",
-documents[1].split("\n")[1] + ".",
+documents[0].split("\n")[0] + ".",
+documents[1].split("\n")[0] + ".",
 # add 3 real sentences/snippets from your corpus
 ]
 for text in examples:
