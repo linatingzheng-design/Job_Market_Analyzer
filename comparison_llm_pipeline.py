@@ -3,7 +3,7 @@ from pathlib import Path
 from llm_enrich import llm_classify
 
 PIPELINE_CSV = Path("results/enriched_jobs_v2.csv")
-OUTPUT_CSV = Path("results/llm_vs_pipeline.csv")
+OUTPUT_CSV = Path("results/llm_vs_pipeline_v2.csv")
 
 
 def main():

@@ -1,6 +1,6 @@
 import json
 import ollama
-from prompts import ALLOWED_LABELS, CLASSIFY_SYSTEM_PROMPT_V1
+from prompts import ALLOWED_LABELS, CLASSIFY_SYSTEM_PROMPT_V2
 
 MODEL_NAME = "qwen2.5:1.5b"
 DEFAULT_OUTPUT = {"category": "unknown"}
@@ -8,7 +8,18 @@ DEFAULT_OUTPUT = {"category": "unknown"}
 
 def llm_classify(text: str, retries: int = 2) -> dict:
     """
-    Classify an IT job posting into one of ALLOWED_LABELS using a local Ollama LLM.
+    Classify a job posting into a predefined IT category using a local LLM.
+
+    Sends the input text to the local `qwen2.5:1.5b` model via Ollama with
+    deterministic decoding (`temperature=0.0`) and strict JSON output formatting
+    (`format="json"`). The returned JSON is parsed and validated to ensure it
+    contains a single `"category"` key whose value is an exact match from
+    `ALLOWED_LABELS`.
+
+    If JSON parsing or schema/label validation fails, the call is retried up to
+    `retries` additional times (for a total of `retries + 1` attempts). If all
+    attempts fail, the function safely falls back to `{"category": "unknown"}`
+    instead of raising an exception.
 
     Args:
         text (str): The job posting text (title + description).
@@ -17,6 +28,18 @@ def llm_classify(text: str, retries: int = 2) -> dict:
     Returns:
         dict: A validated dictionary of the form {"category": "<allowed_label>"}.
               Falls back to {"category": "unknown"} if all attempts fail.
+
+    Known limitations:
+        - Missing taxonomy categories: There is no dedicated label for general
+          software engineering, full-stack, or embedded/robotics roles, forcing
+          the model to either fall back to `"backend development"` or abstain
+          with `"unknown"`.
+        - Sensitivity to prompt examples: Adding few-shot examples to the
+          1.5B model can introduce label bias or regressions (e.g., over-
+          predicting `"unknown"` when given an ambiguous posting, or shifting
+          `"data engineering"` postings toward `"backend development"`).
+        - Slow CPU inference: Running `qwen2.5:1.5b` locally on CPU takes
+          roughly 6 minutes for 50 postings.
     """
     if not text or len(text.strip()) < 5:
         return DEFAULT_OUTPUT.copy()
@@ -29,12 +52,12 @@ def llm_classify(text: str, retries: int = 2) -> dict:
             response = ollama.chat(
                 model=MODEL_NAME,
                 messages=[
-                    {"role": "system", "content": CLASSIFY_SYSTEM_PROMPT_V1},
+                    {"role": "system", "content": CLASSIFY_SYSTEM_PROMPT_V2},
                     {"role": "user", "content": user_content},
                 ],
                 format="json",
                 options={
-                    "temperature": 0.0,
+                    "temperature": 0,
                     "num_predict": 64,
                 },
             )
